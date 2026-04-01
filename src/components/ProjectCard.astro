@@ -1,0 +1,177 @@
+---
+export interface Props {
+  title: string;
+  caption: string;
+  image: string;
+  imageAlt: string;
+  tags?: string[];
+}
+
+const { title, caption, image, imageAlt, tags = [] } = Astro.props;
+---
+
+<article class="card">
+  <div class="card__frame" aria-hidden="true"></div>
+  <div class="card__media">
+    <img
+      class="card__img"
+      src={image}
+      alt={imageAlt}
+      width="1200"
+      height="900"
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+  <div class="card__meta">
+    <h3 class="card__title">{title}</h3>
+    <p class="card__caption">{caption}</p>
+    {
+      tags.length > 0 && (
+        <ul class="card__tags" aria-label="Project tags">
+          {tags.map((tag) => (
+            <li>
+              <span class="card__tag">{tag}</span>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</article>
+
+<style>
+  .card {
+    position: relative;
+    margin: 0;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    border-radius: 6px;
+    overflow: clip;
+    background: #0f0f0f;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition:
+      transform 0.35s ease,
+      border-color 0.35s ease,
+      box-shadow 0.35s ease,
+      background-color 0.35s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow:
+      0 26px 60px rgba(0, 0, 0, 0.6),
+      0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+  }
+
+  .card__frame {
+    position: absolute;
+    inset: -1px;
+    border-radius: 7px;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      900px 280px at 50% 0%,
+      rgba(255, 255, 255, 0.16) 0%,
+      rgba(255, 255, 255, 0.06) 35%,
+      rgba(255, 255, 255, 0) 70%
+    );
+    transition: opacity 0.35s ease;
+    mix-blend-mode: screen;
+  }
+
+  .card:hover .card__frame {
+    opacity: 1;
+  }
+
+  .card__media {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    background: #121212;
+  }
+
+  .card__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: contrast(1.04) brightness(0.96) saturate(1.08);
+    transform: scale(1.01);
+    transition:
+      transform 0.5s ease,
+      filter 0.5s ease,
+      box-shadow 0.5s ease;
+  }
+
+  .card:hover .card__img {
+    transform: scale(1.045);
+    filter: contrast(1.06) brightness(1) saturate(1.12);
+  }
+
+  .card__meta {
+    padding: 1.3rem 1.35rem 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    background: linear-gradient(180deg, #0f0f0f 0%, #0b0b0b 100%);
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .card__title {
+    margin: 0;
+    font-size: 1.27rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  .card__caption {
+    margin: 0;
+    font-size: 1.17rem;
+    line-height: 1.4;
+    color: rgba(235, 235, 235, 0.72);
+    max-width: 36ch;
+  }
+
+  .card__tags {
+    list-style: none;
+    margin: 0.4rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .card__tag {
+    display: inline-block;
+    font-size: 0.86rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(250, 250, 250, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 0.18rem 0.42rem;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.25);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card,
+    .card__img {
+      transition: none;
+    }
+
+    .card:hover {
+      transform: none;
+    }
+
+    .card:hover .card__img {
+      transform: scale(1.01);
+    }
+
+    .card__frame {
+      transition: none;
+    }
+  }
+</style>
